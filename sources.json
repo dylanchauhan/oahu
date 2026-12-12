@@ -1,0 +1,114 @@
+{
+  "air13.jpg": {
+    "date": "2014-12-11",
+    "title": "Waikiki From The Air (16187599032)",
+    "author": "Edmund Garman from Salem, Oregon, USA",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Waikiki_From_The_Air_%2816187599032%29.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Waikiki_From_The_Air_%2816187599032%29.jpg",
+    "size": [
+      4883,
+      2747
+    ],
+    "sha256": "2d8a3afbce0991c72486c374010a54499f2761e0ebdc72ea3e55e72ab82a10ba"
+  },
+  "air16.jpg": {
+    "date": "2014-12-11",
+    "title": "Waikiki, Honolulu Panorama (16191692896)",
+    "author": "Edmund Garman from Salem, Oregon, USA",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Waikiki%2C_Honolulu_Panorama_%2816191692896%29.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/5f/Waikiki%2C_Honolulu_Panorama_%2816191692896%29.jpg",
+    "size": [
+      7326,
+      3461
+    ],
+    "sha256": "1765f005dd8c621e6365c32e2fe32e8bb14ed94a8cd4b2ba1a73eccd30c65767"
+  },
+  "ice3.jpg": {
+    "date": "2017-03-26",
+    "title": "North Shore Haleiwa Hawaii Oahu Matsumoto Shave Ice (33673668515)",
+    "author": "Anthony Quintano from Honolulu, HI, United States",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:North_Shore_Haleiwa_Hawaii_Oahu_Matsumoto_Shave_Ice_%2833673668515%29.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/52/North_Shore_Haleiwa_Hawaii_Oahu_Matsumoto_Shave_Ice_%2833673668515%29.jpg",
+    "size": [
+      5616,
+      3744
+    ],
+    "sha256": "174e9e2c3ed0d9e62a0032205fb32a77e9dd9f6f35efcd989ff1e051ea10b307"
+  },
+  "ice8.jpg": {
+    "date": "2017-03-26",
+    "title": "Ore Haleiwa Hawaii Oahu Matsumoto Shave Ice (33673669505)",
+    "author": "Anthony Quintano from Honolulu, HI, United States",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ore_Haleiwa_Hawaii_Oahu_Matsumoto_Shave_Ice_%2833673669505%29.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Ore_Haleiwa_Hawaii_Oahu_Matsumoto_Shave_Ice_%2833673669505%29.jpg",
+    "size": [
+      4688,
+      3065
+    ],
+    "sha256": "216a19d571a0da06c538d3cb3c0bf439999374a6cd3a7bb9485bb6983b3c6bdb"
+  },
+  "15456590.mp4": {
+    "url": "https://videos.pexels.com/video-files/15456590/15456590-uhd_3840_2160_30fps.mp4",
+    "page": "https://www.pexels.com/video/15456590/",
+    "author": "Daniel Torobekov",
+    "license": "Pexels",
+    "sha256": "db9de573e5c45aff6e643166e4c4a06afc654efb4147fe60d09c55b2c9f9e378"
+  },
+  "4328537.mp4": {
+    "url": "https://videos.pexels.com/video-files/4328537/4328537-uhd_3840_2160_25fps.mp4",
+    "page": "https://www.pexels.com/video/4328537/",
+    "author": "Jess Loiterton",
+    "license": "Pexels",
+    "sha256": "680b2047a9f9f7a5f8f7abdaa402674e43da9a2b53744b27998618593934bd64"
+  },
+  "4782220.mp4": {
+    "url": "https://videos.pexels.com/video-files/4782220/4782220-uhd_3840_2160_30fps.mp4",
+    "page": "https://www.pexels.com/video/4782220/",
+    "author": "Jess Loiterton",
+    "license": "Pexels",
+    "sha256": "dae28925cf02848d190c5702f38e0a55984b95f904c6c8422c13b166ae5a8d95"
+  },
+  "4782484.mp4": {
+    "url": "https://videos.pexels.com/video-files/4782484/4782484-uhd_3840_2160_30fps.mp4",
+    "page": "https://www.pexels.com/video/4782484/",
+    "author": "Jess Loiterton",
+    "license": "Pexels",
+    "sha256": "3f91d2d6f667a93ff026cdcee87140e4275b66fce2025adbb5ae8578e18681cf"
+  },
+  "7498768.mp4": {
+    "url": "https://videos.pexels.com/video-files/7498768/7498768-uhd_3840_2160_30fps.mp4",
+    "page": "https://www.pexels.com/video/7498768/",
+    "author": "Jess Loiterton",
+    "license": "Pexels",
+    "sha256": "0fbb3cca973387fd489fef6ab75a914cf7bc43f6af8e40c87edf409fa0a5cf50"
+  },
+  "valley.mp4": {
+    "url": "https://videos.pexels.com/video-files/17185535/17185535-uhd_4096_2160_50fps.mp4",
+    "page": "https://www.pexels.com/video/17185535/",
+    "author": "Daniel Torobekov",
+    "license": "Pexels",
+    "sha256": "071067ca46d489d17afbf7e63eb34647ea6817277924d7c3c69024e2263874c4"
+  },
+  "east.webm": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Oahu,_Hawaii_drone_4K.webm",
+    "page": "https://commons.wikimedia.org/wiki/File:Oahu,_Hawaii_drone_4K.webm",
+    "author": "Alessio",
+    "license": "CC BY 3.0",
+    "sha256": "a4aa577a444b70fbd7508b8b0a4bb88d00b85ac918c0da2352bf0f104e3b1867"
+  },
+  "haleiwa.webm": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b9/North_Shore_Hawaii_filmed_with_a_drone.webm",
+    "page": "https://commons.wikimedia.org/wiki/File:North_Shore_Hawaii_filmed_with_a_drone.webm",
+    "author": "Jeep Marshall",
+    "license": "CC BY 3.0",
+    "sha256": "9ec59e70e4192c3b82fefdba2c28092f786cc94362e67ad521550f6510452e4b"
+  }
+}
