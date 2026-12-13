@@ -20,14 +20,26 @@ def setup(i):
     def xyz(u,v,y):
         x,z=(np.array([u,v])*.01-.5)*span
         return np.array([x,y,z])
-    sun=np.array([[.67,.75,-.32],[-.65,.42,.62],[-.84,.125,-.51]][sky])
+    sun=np.array([[.67,.49,-.32],[-.65,.34,.62],[-.84,.125,-.51]][sky])
     sun/=np.linalg.norm(sun)
     def unit(v):return v/np.linalg.norm(v)
+    from pathlib import Path
+    path=Path("cache/rail.csv")
+    rail=None
+    if path.exists() and name!='island':
+        table=np.loadtxt(path,delimiter=',')
+        rail=table[table[:,0]==i,2:]
+        assert rail.shape==(beats*36,8) and np.isfinite(rail).all()
     def pose(t):
         a=1-t
         x,z,y,u,v,h,lens,bank=np.array([a**3,3*t*a*a,3*t*t*a,t**3])@keys
         eye=xyz(x,z,y)
         front=unit(xyz(u,v,h)-eye)
+        if rail is not None:
+            frame=rail[min(round(t*len(rail)),len(rail)-1)]
+            eye=frame[:3]
+            front=unit(frame[3:6]-eye)
+            lens,bank=frame[6:]
         right=unit(np.cross(front,[0,1,0]))
         angle=np.radians(bank)
         right=right*np.cos(angle)+np.cross(right,front)*np.sin(angle)
@@ -40,6 +52,6 @@ def setup(i):
         fade=min(1,sec/.48 if i==0 else 1,(beats*.6-sec)/1.1 if i==9 else 1)
         return np.array([*pos,sec,*d,lens,*r,0,*np.cross(r,d),t,*span,grid,
             ['island','kualoa','bay','city','north','haleiwa'].index(name),
-            *sun,[0,.31,.92][sky],[.57,.595,.635][sky],960000 if i==6 else 5800,1.,fade,
+            *sun,[0,.31,.92][sky],[.57,.595,.635][sky],960000 if i==6 else 7300,1.,fade,
             *birds,0 if i==6 else 1.32,*xyz(54.6,53.4,0),int(i==7),1,.23,0,0],'f')
     return sun,params
