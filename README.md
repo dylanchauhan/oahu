@@ -1,5 +1,7 @@
 # Oʻahu
 
+Generated entirely by Astra 6.3.
+
 A 57-second 3D flight through Kaʻaʻawa Valley, over the ridge at Kualoa and down to the reef. The camera banks through Hanauma Bay, rises past the Hyatt Regency in Waikīkī and pulls out to the entire island before descending toward the North Shore.
 
 [![Kualoa from above](docs/v2-kualoa.jpg)](https://github.com/dylanchauhan/kualoaranch/releases/tag/v2.0.0)
