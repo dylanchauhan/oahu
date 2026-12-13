@@ -25,20 +25,21 @@ float3 water(float3 p,float3 ray,float3 bed,constant Flight& c,texture2d<float> 
     float3 deep=float3(.015,.16,.255);
     float3 color=mix(deep,float3(.035,.61,.63),strength);
     color=mix(color,float3(.38,.84,.81),smoothstep(.52,.84,bed.g));
-    color=mix(color,bed,.23);
+    color=mix(color,bed,.23)*.86;
     float ripples=(a-.5)*.16+(b-.5)*.24+(k-.5)*.11;
     color*=1.+ripples*(detail+.25);
     float3 sky=skyColor(float3(r.x,abs(r.y),r.z),c,dome);
     float glint=saturate(dot(c.sun.xyz,r));
     float3 sun=float3(1,.88,.65);
     float3 reflection=mix(color,sky,f*.86)+sun*(.34*pow(glint,65.)+1.55*pow(glint,840.));
-    foam*=.8+.65*ripples;
+    foam*=.69+.65*ripples;
     if(c.map.w==4. || c.map.w==5.){
         float distanceFromCrest=dot(x-c.breakers.xz,float2(.67,.742))-(t-2.)*6.;
         float phase=distanceFromCrest+6.*noise(.032*x)+3.*a;
         float crest=exp(-abs(phase)*.19)*smoothstep(.14,.62,b+.3*a);
         foam=max(foam,crest);
     }
+    reflection=mix(reflection,reflection*float3(.76,.51,.60)+sky*.20,c.sun.w);
     return mix(reflection,float3(.90,.96,1.)*(.96+.25*ripples),saturate(foam));
 }
 fragment float4 tileF(Ground v [[stage_in]],CAM,RGB,ENV,SHADE,DEM){
@@ -50,7 +51,8 @@ fragment float4 tileF(Ground v [[stage_in]],CAM,RGB,ENV,SHADE,DEM){
     float edge=min(border.x,border.y);
     bool wide=c.map.w==0.;
     if(p.y<.33 && (!wide || rgb.g<rgb.b)){
-        if(edge<.015 || rgb.r>.98 || rgb.g<.04)rgb=float3(.025,.135,.23);
+        if(rgb.r>.98 || rgb.g<.04)rgb=float3(.025,.135,.23);
+        rgb=mix(float3(.025,.135,.23),rgb,smoothstep(.0,.186,edge));
         if(wide)rgb=mix(float3(.025,.135,.23),rgb,smoothstep(.12,.3,rgb.g));
         float3 wet=water(p,ray,rgb,c,dome);
         return float4(air(wet,p,c),1);
@@ -69,7 +71,7 @@ fragment float4 tileF(Ground v [[stage_in]],CAM,RGB,ENV,SHADE,DEM){
     rgb=mix(rgb,lush,foliage);
     rgb*=1.+(.13+foliage*.58)*(light-.5)+.17*detail;
     rgb=directLight(rgb,dot(n,c.sun.xyz),shadow,c.sun.w);
-    if(wide)rgb*=1.13;
+    rgb*=wide?.83:.89;
     return float4(air(rgb,p,c),1);
 }
 struct Sky {float4 pos [[position]];float2 uv;};
@@ -83,7 +85,7 @@ fragment float4 skyF(Sky v [[stage_in]],CAM,ENV){
     if(ray.y<-.001){
         float3 p=c.eye.xyz-ray*c.eye.y/ray.y;
         float3 wet=water(p,ray,float3(.025,.135,.23),c,dome);
-        col=mix(col,air(wet,p,c),smoothstep(.001,.012,-ray.y));
+        col=mix(col,air(wet,p,c),smoothstep(.001,.054,-ray.y));
     }
     return float4(col,1);
 }
