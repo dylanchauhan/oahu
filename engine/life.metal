@@ -5,10 +5,10 @@ vertex Tree treeV(uint i [[vertex_id]],uint j [[instance_id]],device const float
     float2 uv=float2(i%2,i/2);
     float3 dir=normalize(c.eye.xyz-p);
     float3 right=normalize(cross(float3(0,1,0),dir));
-    p.y+=v.w*.89;
+    p.y+=v.w*.55;
     p+=(right*(uv.x-.5)-cross(dir,right)*(uv.y-.5))*v.w*2.65;
     float4 proj=project(p,c);
-    if(proj.w>3450.)proj=float4(2,2,2,1);
+    if(proj.w>4500.)proj=float4(2,2,2,1);
     return {proj,uv,v.xyz,seed};
 }
 fragment float4 treeF(Tree v [[stage_in]],CAM,CROWN,RGB,SHADE){
@@ -18,8 +18,8 @@ fragment float4 treeF(Tree v [[stage_in]],CAM,CROWN,RGB,SHADE){
     float3 land=photo.sample(linearMap,uv,level(1.)).rgb;
     float shade=occlusion.sample(linearMap,uv,level(.5)).r;
     float3 col=mix(float3(.108,.193,.057),float3(.304,.414,.108),v.id*.56+.38*crown.r);
-    col=mix(col,land,.26);
-    col*=.45+crown.r*.96;
+    col=mix(col,land,.54)*(.7+.35*v.id);
+    col*=.28+crown.r*1.14;
     col=directLight(col,.6,shade,c.sun.w);
     return float4(air(col,v.p,c),1);
 }
