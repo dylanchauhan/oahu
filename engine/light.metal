@@ -45,9 +45,9 @@ float3 air(float3 col,float3 p,constant Flight& c){
     return mix(col,mist,saturate(fog))+forward*.055;
 }
 float3 directLight(float3 rgb,float nl,float shadow,float w){
-    float3 ambient=mix(float3(.54,.615,.74),float3(.55,.57,.78),w);
-    float3 light=mix(float3(.85,.73,.55),float3(1.08,.62,.34),w);
-    return rgb*(ambient+light*(.18+.85*saturate(nl))*(1.-.72*shadow));
+    float3 ambient=mix(float3(.46,.55,.69),float3(.55,.57,.78),w);
+    float3 light=mix(float3(.96,.775,.51),float3(1.08,.62,.34),w);
+    return rgb*(ambient+light*(.15+.93*saturate(nl))*(1.-.72*shadow));
 }
 float3 skyColor(float3 ray,constant Flight& c,texture2d<float> dome){
     float a=atan2(ray.x,-ray.z)-atan2(c.sun.x,-c.sun.z);
