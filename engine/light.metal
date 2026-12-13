@@ -39,13 +39,13 @@ float3 air(float3 col,float3 p,constant Flight& c){
     float3 diff=p-c.eye.xyz;
     float d=length(diff), w=c.sun.w;
     float forward=pow(saturate(dot(diff/d,c.sun.xyz)),6.);
-    float3 mist=mix(float3(.64,.793,.92),float3(.96,.69,.54),w*.7+forward*.32);
+    float3 mist=mix(float3(.57,.703,.85),float3(.96,.69,.54),w*.7+forward*.32);
     float rho=d/c.light.y*exp(-max(p.y,0.)*.0005);
     float fog=1.-exp(-rho*(.87+forward));
     return mix(col,mist,saturate(fog))+forward*.055;
 }
 float3 directLight(float3 rgb,float nl,float shadow,float w){
-    float3 ambient=mix(float3(.63,.72,.86),float3(.55,.57,.78),w);
+    float3 ambient=mix(float3(.54,.615,.74),float3(.55,.57,.78),w);
     float3 light=mix(float3(.85,.73,.55),float3(1.08,.62,.34),w);
     return rgb*(ambient+light*(.18+.85*saturate(nl))*(1.-.72*shadow));
 }
@@ -56,5 +56,5 @@ float3 skyColor(float3 ray,constant Flight& c,texture2d<float> dome){
     float3 sky=dome.sample(loopMap,uv,level(.15)).rgb;
     float ds=max(.000001,1.-dot(c.sun.xyz,ray));
     float halo=.23*exp(-ds*32.)+.24*exp(-ds*350.)+.4*exp(-ds*3200.);
-    return sky*(1.+.055*c.sun.w)+float3(1,.76,.44)*halo;
+    return sky*(.97-.029*c.sun.w)+float3(1,.76,.44)*halo;
 }
