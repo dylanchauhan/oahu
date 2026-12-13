@@ -23,9 +23,12 @@ float3 water(float3 p,float3 ray,float3 bed,constant Flight& c,texture2d<float> 
     float strength=saturate((bed.g-.126)*2.6);
     float foam=smoothstep(.69,.92,min(bed.g,bed.r+.14))*smoothstep(.42,.78,bed.b);
     float3 deep=float3(.015,.16,.255);
-    float3 color=mix(deep,float3(.035,.61,.63),strength);
-    color=mix(color,float3(.38,.84,.81),smoothstep(.52,.84,bed.g));
+    float3 color=mix(deep,float3(.024,.535,.575),strength);
+    color=mix(color,float3(.315,.773,.722),smoothstep(.52,.84,bed.g));
     color=mix(color,bed,.23)*.86;
+    float swell = sin(dot(x,float2(.102,.147)) + .78*t + 2.2*a);
+    color *= 1. + detail*(.041*swell + .085*(noise(x*.033-.11*t)-.5));
+    foam *= .68 + .32*smoothstep(-.85,.87,swell);
     float ripples=(a-.5)*.16+(b-.5)*.24+(k-.5)*.11;
     color*=1.+ripples*(detail+.25);
     float3 sky=skyColor(float3(r.x,abs(r.y),r.z),c,dome);
@@ -40,7 +43,7 @@ float3 water(float3 p,float3 ray,float3 bed,constant Flight& c,texture2d<float> 
         foam=max(foam,crest);
     }
     reflection=mix(reflection,reflection*float3(.76,.51,.60)+sky*.20,c.sun.w);
-    return mix(reflection,float3(.90,.96,1.)*(.96+.25*ripples),saturate(foam));
+    return mix(reflection,float3(.82,.91,.93)*(.96+.25*ripples),saturate(foam));
 }
 fragment float4 tileF(Ground v [[stage_in]],CAM,RGB,ENV,SHADE,DEM){
     float3 p=v.world;
@@ -66,8 +69,8 @@ fragment float4 tileF(Ground v [[stage_in]],CAM,RGB,ENV,SHADE,DEM){
     float stone=smoothstep(.26,.8,1.-n.y);
     float light=noise(p.xz*.026+p.y*.012)*.55+noise(p.zx*.19+p.y*.17)*.30+noise(p.xz*.86)*.15;
     float detail=noise(p.xz*1.6+p.y*1.7)-.5;
-    float3 lush=max(rgb-float3(.054,.054,.072),.013)*float3(1.17,1.31,.99);
-    lush=mix(lush,float3(.34,.276,.178)*(.61+.8*light),stone*.76);
+    float3 lush=max(rgb-float3(.054,.054,.072),.013)*float3(1.16,1.18,1.04);
+    lush=mix(lush,float3(.34,.276,.178)*(.61+.8*light),stone*.61);
     rgb=mix(rgb,lush,foliage);
     rgb*=1.+(.13+foliage*.58)*(light-.5)+.17*detail;
     rgb=directLight(rgb,dot(n,c.sun.xyz),shadow,c.sun.w);
