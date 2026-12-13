@@ -13,8 +13,8 @@ kernel void resolve(texture2d<float,access::read> input [[texture(0)]],
     blur*=.125;
     col+=max(blur-.71,0.)*.19;
     float lum=dot(col,float3(.22,.7,.08));
-    col=mix(float3(lum),col,1.14);
-    col=(col-.4)*1.065+.405;
+    col=mix(float3(lum),col,1.045);
+    col=(col-.4)*1.054+.409;
     col+=float3(-.012,.008,.026)*(1.-lum)+float3(.044,.008,-.037)*lum;
     col*=c.light.z*(1.027-.063*dot(uv,uv));
     col+=.005*(hash21(float2(xy)+fract(c.eye.w)*127.)-.5);
