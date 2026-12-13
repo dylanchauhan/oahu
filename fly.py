@@ -13,7 +13,7 @@ grid=1024 if pilot else 1408
 Path('release').mkdir(exist_ok=True)
 args=[ff,'-v','error','-y','-f','rawvideo','-pix_fmt','bgra','-s',f'{w}x{h}','-r','60','-i','-']
 if pilot:args+=['-q:v','2','cache/p%03d.jpg']
-else:args+=['-i','cache/score.wav','-vf','scale=out_color_matrix=bt709,format=yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:v','hevc_videotoolbox','-tag:v','hvc1','-b:v','36000k','-c:a','aac','-b:a','256k','-shortest','-movflags','+faststart','release/Oahu.mp4']
+else:args+=['-i','cache/score.wav','-vf','scale=out_color_matrix=bt709,format=yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:v','hevc_videotoolbox','-tag:v','hvc1','-b:v','24500k','-c:a','aac','-b:a','256k','-shortest','-movflags','+faststart','release/Oahu.mp4']
 gpu=sp.Popen(['cache/draw'],stdin=sp.PIPE,stdout=sp.PIPE)
 encoder=sp.Popen(args,stdin=gpu.stdout)
 gpu.stdout.close()
