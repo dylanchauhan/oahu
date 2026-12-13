@@ -78,7 +78,7 @@ def trees(name,h,tex):
     v=(row+rng.random(len(row)))/1536
     alt=h[(v*2048).astype(int),(u*2048).astype(int)]
     use=(alt>1.25)&(rng.random(len(col))<(.58 if name=='kualoa' else .46))
-    w=rng.uniform(2.45,6.9,len(u))*np.clip(1.3-alt*.0015,.55,1)
+    w=rng.uniform(1.35,4.55,len(u))*np.clip(1.3-alt*.0015,.55,1)
     return np.column_stack(((u-.5)*span[0],alt,(v-.5)*span[1],w))[use].astype('f')
 
 def crowns():
@@ -87,17 +87,17 @@ def crowns():
     sheet=Image.new('RGBA',(1024,256))
     for k in range(4):
         d=ImageDraw.Draw(sheet)
-        for j in range(240):
+        for j in range(137):
             a=rng.random()*6.283
-            r=rng.random()**.52
+            r=rng.random()**.78
             x,y=np.sin(a)*r,np.cos(a)*r
             bright=.46-.23*y-.12*x+.25*math.sqrt(1-r*r)+rng.uniform(-.14,.13)
             for i in range(48):
-                u,v=rng.normal(0,7,2)
+                u,v=rng.normal(0,9,2)
                 l=max(20,min(250,int(255*bright-4*v+rng.uniform(-30,30))))
                 xx=k*256+128+x*101+u
                 yy=128+y*100+v
-                d.ellipse((xx-4,yy-3,xx+4,yy+3),(l,l,l,255))
+                d.ellipse((xx-3,yy-2,xx+3,yy+2),(l,l,l,255))
     return sheet
 
 def shadow(h,sun,span,buildings):
