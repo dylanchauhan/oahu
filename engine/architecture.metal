@@ -1,0 +1,48 @@
+struct Building {float4 pos [[position]];float3 p;float4 attr;float u;};
+vertex Building houseV(uint i [[vertex_id]],device const float4 *buf [[buffer(1)]], CAM){
+    float4 a=buf[i*2];
+    float3 p=a.xzy;
+    return {project(p,c),p,buf[i*2+1],a.w};
+}
+fragment float4 houseF(Building v [[stage_in]],CAM,RGB,SHADE){
+    float3 p=v.p;
+    float seed=v.attr.x,h=v.attr.y,y=p.y-v.attr.z;
+    float2 uv=.5+p.xz/c.map.xy;
+    float3 ray=normalize(p-c.eye.xyz);
+    float3 normal=normalize(cross(dfdx(p),dfdy(p)));
+    if(dot(normal,ray)>0.)normal=-normal;
+    float nl=dot(normal,c.sun.xyz);
+    float3 stone=mix(float3(.93,.88,.78),float3(.74,.76,.75),seed);
+    if(v.attr.w>.5)stone=float3(.96,.85,.69);
+    float3 color=stone;
+    if(v.u<0.){
+        float3 top=photo.sample(linearMap,uv).rgb;
+        float bit=hash21(floor(p.xz*.21));
+        color=mix(stone,top,.38)*(.7+bit*.22);
+        if(bit<.085)color*=.6;
+    }else{
+        float2 cell=float2(v.u/(2.5+seed*1.6),y*round(h/3.25)/h);
+        float2 fw=max(fwidth(cell),float2(.008));
+        float2 f=fract(cell);
+        float k=hash21(floor(cell)+seed*50.);
+        float glass=smoothstep(.055-fw.x,.055+fw.x,min(f.x,1.-f.x))*
+                    smoothstep(.112-fw.y,.112+fw.y,min(f.y,1.-f.y));
+        float3 reflected=reflect(ray,normal);
+        float glint=pow(saturate(dot(c.sun.xyz,reflected)),64.);
+        float3 pane=mix(float3(.083,.15,.20),float3(.36,.53,.64),.33*seed+.46*k+.18*normal.z)+glint;
+        if(k>.832) pane=mix(pane,stone,.52);
+        if(c.sun.w>.5 && k>.75)pane=mix(pane,float3(1.3,.82,.31),.8);
+        float wall=seed>.73?.53:.9;
+        if(v.attr.w>.5 || seed<.34){
+            wall=.93;
+            if(f.y<.28)pane*=.57;
+            pane+=.26*(1.-smoothstep(.018,.025+fw.y,abs(f.y-.37)));
+        }
+        color=mix(stone,pane,glass*wall);
+        if(h<10.)color=mix(color,stone,.42);
+        if(h-y<.7)color=stone*.92;
+        color*=.7+.3*smoothstep(-1.,h*.58,y);
+    }
+    color=directLight(color,nl,0.,c.sun.w);
+    return float4(air(color,p,c),1);
+}
