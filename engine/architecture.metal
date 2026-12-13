@@ -12,14 +12,14 @@ fragment float4 houseF(Building v [[stage_in]],CAM,RGB,SHADE){
     float3 normal=normalize(cross(dfdx(p),dfdy(p)));
     if(dot(normal,ray)>0.)normal=-normal;
     float nl=dot(normal,c.sun.xyz);
-    float3 stone=mix(float3(.93,.88,.78),float3(.74,.76,.75),seed);
-    if(v.attr.w>.5)stone=float3(.96,.85,.69);
+    float3 stone=mix(float3(.76,.67,.54),float3(.45,.52,.54),seed);
+    if(v.attr.w>.5)stone=float3(.87,.72,.55);
     float3 color=stone;
     if(v.u<0.){
         float3 top=photo.sample(linearMap,uv).rgb;
         float bit=hash21(floor(p.xz*.21));
-        color=mix(stone,top,.38)*(.7+bit*.22);
-        if(bit<.085)color*=.6;
+        color=mix(stone,top,.51)*(.84+bit*.09);
+        if(bit<.06)color*=.84;
     }else{
         float2 cell=float2(v.u/(2.5+seed*1.6),y*round(h/3.25)/h);
         float2 fw=max(fwidth(cell),float2(.008));
@@ -32,7 +32,9 @@ fragment float4 houseF(Building v [[stage_in]],CAM,RGB,SHADE){
         float3 pane=mix(float3(.083,.15,.20),float3(.36,.53,.64),.33*seed+.46*k+.18*normal.z)+glint;
         if(k>.832) pane=mix(pane,stone,.52);
         if(c.sun.w>.5 && k>.75)pane=mix(pane,float3(1.3,.82,.31),.8);
-        float wall=seed>.73?.53:.9;
+        float wall=seed>.78?.54:.88;
+        if(seed<.3)glass=max(glass,smoothstep(.17,.21,min(f.y,1.-f.y)));
+        if(seed>.45 && seed<.76) pane*=float3(.68,.77,.75);
         if(v.attr.w>.5 || seed<.34){
             wall=.93;
             if(f.y<.28)pane*=.57;
@@ -43,6 +45,6 @@ fragment float4 houseF(Building v [[stage_in]],CAM,RGB,SHADE){
         if(h-y<.7)color=stone*.92;
         color*=.7+.3*smoothstep(-1.,h*.58,y);
     }
-    color=directLight(color,nl,0.,c.sun.w);
+    color=directLight(color,nl,.28*occlusion.sample(linearMap,uv).r,c.sun.w)*.92;
     return float4(air(color,p,c),1);
 }
