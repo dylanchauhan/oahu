@@ -30,8 +30,11 @@ fragment float4 houseF(Building v [[stage_in]],CAM,RGB,SHADE){
         float3 reflected=reflect(ray,normal);
         float glint=pow(saturate(dot(c.sun.xyz,reflected)),64.);
         float3 pane=mix(float3(.083,.15,.20),float3(.36,.53,.64),.33*seed+.46*k+.18*normal.z)+glint;
+        // A reflected horizon and uneven curtain depths break the repetitive facade.
+        float horizon=smoothstep(-.15,.23,reflected.y+.034*(k-.5));
+        pane=mix(pane,pane*float3(.37,.47,.52)+float3(.22,.22,.235)*horizon,.68);
         if(k>.832) pane=mix(pane,stone,.52);
-        if(c.sun.w>.5 && k>.75)pane=mix(pane,float3(1.3,.82,.31),.8);
+        if(c.sun.w>.5 && k>.906)pane=mix(pane,float3(1.,.69,.32),.57);
         float wall=seed>.78?.54:.88;
         if(seed<.3)glass=max(glass,smoothstep(.17,.21,min(f.y,1.-f.y)));
         if(seed>.45 && seed<.76) pane*=float3(.68,.77,.75);
@@ -41,6 +44,13 @@ fragment float4 houseF(Building v [[stage_in]],CAM,RGB,SHADE){
             pane+=.26*(1.-smoothstep(.018,.025+fw.y,abs(f.y-.37)));
         }
         color=mix(stone,pane,glass*wall);
+        if(h>16. && (v.attr.w>.5 || seed<.43)){
+            float lip=1.-smoothstep(.038,.058+fw.y,min(f.y,1.-f.y));
+            float rail=1.-smoothstep(.009,.015+fw.y,abs(f.y-.34));
+            float post=1.-smoothstep(.013,.026+fw.x,min(f.x,1.-f.x));
+            float ao=1.-.48*smoothstep(.58,.97,f.y);
+            color=mix(color*ao,stone*(1.-.18*smoothstep(.5,1.,f.y)),max(max(lip,post),rail*.77));
+        }
         if(h<10.)color=mix(color,stone,.42);
         if(h-y<.7)color=stone*.92;
         color*=.7+.3*smoothstep(-1.,h*.58,y);
