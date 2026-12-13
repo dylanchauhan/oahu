@@ -8,12 +8,24 @@ if not ff:
 Image.MAX_IMAGE_PIXELS=None
 pilot='preview' in sys.argv
 shots=[int(x) for x in sys.argv if x.isnumeric()] or list(range(len(tour)))
+cinema='cinema' in sys.argv
+if cinema:
+    assert not pilot
+    assert len(Path('cache/valley/parts.txt').read_text().splitlines())==12
+    assert Path('cache/rail.csv').is_file() and Path('cache/canopy.png').is_file()
+    shots=list(range(1,10))
 w,h=(960,540) if pilot else (3840,2160)
-grid=1024 if pilot else 1408
+grid=1024 if pilot else 1800
 Path('release').mkdir(exist_ok=True)
 args=[ff,'-v','error','-y','-f','rawvideo','-pix_fmt','bgra','-s',f'{w}x{h}','-r','60','-i','-']
 if pilot:args+=['-q:v','2','cache/p%03d.jpg']
-else:args+=['-i','cache/score.wav','-vf','scale=out_color_matrix=bt709,format=yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:v','hevc_videotoolbox','-tag:v','hvc1','-b:v','24500k','-c:a','aac','-b:a','256k','-shortest','-movflags','+faststart','release/Oahu.mp4']
+else:args+=['-i','cache/score.wav','-vf','scale=out_color_matrix=bt709,format=yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:v','hevc_videotoolbox','-tag:v','hvc1','-b:v','56000k','-c:a','aac','-b:a','256k','-shortest','-movflags','+faststart','release/Oahu.mp4']
+if cinema:
+    grade='scale=out_color_matrix=bt709,format=yuv420p'
+    graph=('[1:v]'+grade+',eq=contrast=1.07:saturation=1.15,fade=in:0:24,setsar=1,settb=1/60,setpts=N[a];'
+           '[0:v]'+grade+',setsar=1,settb=1/60,setpts=N[b];[a][b]concat=n=2:v=1:a=0,setsar=1,fps=60[out]')
+    args=args[:args.index('cache/score.wav')-1]+['-f','concat','-safe','0','-i','cache/valley/parts.txt','-i','cache/score.wav','-filter_complex',graph,'-map','[out]','-map','2:a']+args[args.index('-colorspace'):]
+    args[-1]='release/Oahu-V3.mp4'
 gpu=sp.Popen(['cache/draw'],stdin=sp.PIPE,stdout=sp.PIPE)
 encoder=sp.Popen(args,stdin=gpu.stdout)
 gpu.stdout.close()
@@ -24,7 +36,7 @@ def texture(a):
     numbers(a.shape[1],a.shape[0],a.nbytes//a.shape[0]//a.shape[1])
     array(a)
 numbers(w,h,len(shots))
-leaf=crowns()
+leaf=Image.open(base/'canopy.png').convert('RGBA') if (base/'canopy.png').exists() else crowns()
 for i in shots:
     print(time.ctime(),i,flush=True)
     name,beats,sky,_=tour[i]
