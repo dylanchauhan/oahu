@@ -11,12 +11,12 @@ kernel void resolve(texture2d<float,access::read> input [[texture(0)]],
         blur+=input.read(uint2(clamp(p+offset,int2(0),limit))).rgb;
     }
     blur*=.125;
-    col+=max(blur-.71,0.)*.19;
+    col+=max(blur-.71,0.)*.115;
     float lum=dot(col,float3(.22,.7,.08));
-    col=mix(float3(lum),col,1.045);
-    col=(col-.4)*1.054+.409;
+    col=mix(float3(lum),col,.94);
+    col=(col-.4)*1.07+.409;
     col+=float3(-.012,.008,.026)*(1.-lum)+float3(.044,.008,-.037)*lum;
     col*=c.light.z*(1.027-.063*dot(uv,uv));
-    col+=.005*(hash21(float2(xy)+fract(c.eye.w)*127.)-.5);
+    col+=.0015*(hash21(float2(xy)+fract(c.eye.w)*127.)-.5);
     out[xy.y*w+xy.x]=uchar4(uchar3(saturate(col*c.light.w).bgr*255.+.5),255);
 }
