@@ -8,14 +8,14 @@ from fractions import Fraction
 
 from src.shots import frames
 
-MASTER = "7d1d25fa0c85edaef1d65fca26edaec0a2a64c8cf4261dccf9b509b46b8f041c"
+MASTER = "032dadf0232fa6b58495d7ff2138a85955dbfb91d51abc285743cbc0a8c81364"
 
 
 def check(path, original):
     if original:
         with path.open("rb") as stream:
             if hashlib.file_digest(stream, "sha256").hexdigest() != MASTER:
-                raise ValueError("File differs from the v4.0.0 release")
+                raise ValueError("File differs from the v3.0.0 release")
     encoder = os.getenv("FFMPEG")
     if not encoder:
         from imageio_ffmpeg import get_ffmpeg_exe
