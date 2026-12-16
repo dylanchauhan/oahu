@@ -23,7 +23,7 @@ int main(int argc,char** argv){ @autoreleasepool {
     auto queue=[device newCommandQueue];
     NSError *error=nil;
     NSMutableString *src=[NSMutableString string];
-    for(NSString *file in @[@"light",@"ground",@"architecture",@"life",@"lens"]){
+    for(NSString *file in @[@"light",@"altitude",@"ground",@"architecture",@"life",@"lens"]){
         NSString *path=[NSString stringWithFormat:@"engine/%@.metal",file];
         [src appendString:[NSString stringWithContentsOfFile:path encoding:NSUTF8StringEncoding error:&error]];
         [src appendString:@"\n"];
