@@ -58,7 +58,7 @@ fragment float4 tileF(Ground v [[stage_in]],CAM,RGB,ENV,SHADE,DEM){
         rgb=mix(float3(.025,.135,.23),rgb,smoothstep(.0,.186,edge));
         if(wide)rgb=mix(float3(.025,.135,.23),rgb,smoothstep(.12,.3,rgb.g));
         float3 wet=water(p,ray,rgb,c,dome);
-        return float4(air(wet,p,c),1);
+        return float4(wide ? highAir(wet,p,c) : air(wet,p,c),1);
     }
     float2 du=float2(.00048,0);
     float dx=elev.sample(linearMap,uv+du,level(0)).r-elev.sample(linearMap,uv-du,level(0)).r;
@@ -75,7 +75,7 @@ fragment float4 tileF(Ground v [[stage_in]],CAM,RGB,ENV,SHADE,DEM){
     rgb*=1.+(.13+foliage*.58)*(light-.5)+.17*detail;
     rgb=directLight(rgb,dot(n,c.sun.xyz),shadow,c.sun.w);
     rgb*=wide?.83:.89;
-    return float4(air(rgb,p,c),1);
+    return float4(wide ? highAir(rgb,p,c) : air(rgb,p,c),1);
 }
 struct Sky {float4 pos [[position]];float2 uv;};
 vertex Sky skyV(uint id [[vertex_id]]){
@@ -88,7 +88,7 @@ fragment float4 skyF(Sky v [[stage_in]],CAM,ENV){
     if(ray.y<-.001){
         float3 p=c.eye.xyz-ray*c.eye.y/ray.y;
         float3 wet=water(p,ray,float3(.025,.135,.23),c,dome);
-        col=mix(col,air(wet,p,c),smoothstep(.001,.054,-ray.y));
+        col=mix(col,c.map.w==0. ? highAir(wet,p,c) : air(wet,p,c),smoothstep(.001,.054,-ray.y));
     }
     return float4(col,1);
 }
