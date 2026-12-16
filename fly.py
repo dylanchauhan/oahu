@@ -14,6 +14,9 @@ if cinema:
     assert len(Path('cache/valley/parts.txt').read_text().splitlines())==12
     assert Path('cache/rail.csv').is_file() and Path('cache/canopy.png').is_file()
     shots=list(range(1,10))
+if len(shots)>1 and 6 in shots:
+    name,_,sky,keys=tour[6]
+    tour[6]=(name,12,sky,keys)
 w,h=(960,540) if pilot else (3840,2160)
 grid=1024 if pilot else 1800
 Path('release').mkdir(exist_ok=True)
